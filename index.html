@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="School Time">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>School Time</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1220;--panel:#171f30;--panel2:#202b40;--line:#2c3951;--text:#f4f6fb;--muted:#9ba9c0;--accent:#8dbbff;--accent2:#b8d5ff;--green:#8ed8b2;--orange:#ffc98a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263858 0%,var(--bg) 58%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.app{max-width:620px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;margin:5px 2px 20px}.brand{font-weight:800;font-size:23px;letter-spacing:-.7px}.brand span{color:var(--accent)}.date{color:var(--muted);font-size:13px;margin-top:4px}
+.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);width:43px;height:43px;border-radius:15px;font-size:19px}
+.tabs{display:flex;gap:7px;background:#111a2a;padding:5px;border:1px solid var(--line);border-radius:16px;margin-bottom:17px}
+.tab{flex:1;border:0;border-radius:12px;padding:11px 6px;background:transparent;color:var(--muted);font-weight:650;font-size:13px}.tab.active{background:var(--panel2);color:var(--text)}
+.card{background:linear-gradient(145deg,#1c2940,#151e2f);border:1px solid var(--line);border-radius:23px;padding:19px;margin-bottom:14px;box-shadow:0 12px 30px #0002}
+.eyebrow{font-size:11px;letter-spacing:1.2px;font-weight:800;color:var(--muted);text-transform:uppercase}
+h1{font-size:27px;letter-spacing:-.8px;margin:9px 0 5px}h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted)}.bigtime{font-size:44px;font-weight:800;letter-spacing:-1.7px;color:var(--accent);font-variant-numeric:tabular-nums;margin:10px 0 0}
+.progress{height:7px;background:#34435e;border-radius:9px;overflow:hidden;margin:16px 0 8px}.progress>div{height:100%;background:linear-gradient(90deg,#78aaff,#a7d4ff);border-radius:9px;width:0}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.split{display:flex;justify-content:space-between;gap:10px;align-items:center}.next{padding:15px 17px;background:#111a2a;border:1px solid var(--line);border-radius:18px;margin-top:14px}
+.next strong{display:block;margin-top:4px}.count{color:var(--green);font-weight:750;font-variant-numeric:tabular-nums}
+.daystrip{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.day{min-width:43px;padding:10px 5px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--muted);font-weight:700}.day.active{background:#30486b;color:#fff;border-color:#668ec3}
+.lesson{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #2a354a}.lesson:last-child{border:0}.num{width:31px;height:31px;border-radius:10px;background:#293851;color:#c9dcf8;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}.lesson-main{flex:1;min-width:0}.lesson-name{font-weight:700}.lesson-time{font-size:12px;color:var(--muted);margin-top:4px}.tag{font-size:11px;color:var(--accent2);background:#293b57;padding:5px 8px;border-radius:8px}
+nav{position:fixed;bottom:0;left:0;right:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#0d1422ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}nav .navinner{max-width:620px;width:100%;display:flex;gap:8px}nav button{flex:1;background:transparent;border:0;color:var(--muted);padding:9px 4px;border-radius:13px;font-size:11px}nav button.active{background:#24344e;color:#fff}nav b{display:block;font-size:18px;margin-bottom:3px}
+button,input,select{font:inherit}button{cursor:pointer}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:11px}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;background:#0f1726;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:11px 12px;min-width:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{border:1px solid var(--line);background:#293b57;color:#fff;padding:11px 14px;border-radius:12px;font-weight:700}.btn.primary{background:#4775b4;border-color:#6594d3}.btn.danger{background:#442b36;color:#ffc1ca}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.small{font-size:12px;color:var(--muted);line-height:1.5}.empty{padding:25px;text-align:center;color:var(--muted)}
+.hidden{display:none!important}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 12px}.sectionhead h2{margin:0}.pill{font-size:11px;background:#263a57;color:#c8dcfb;padding:6px 9px;border-radius:99px}
+@media(min-width:600px){.app{padding-top:30px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">School <span>Time</span></div><div class="date" id="todayText"></div></div><button class="iconbtn" id="quickSettings" aria-label="Настройки">⚙</button></header>
+<div class="tabs" id="tabs">
+<button class="tab active" data-view="home">Главная</button><button class="tab" data-view="week">Неделя</button><button class="tab" data-view="bells">Звонки</button>
+</div>
+<main id="content"></main>
+</div>
+<nav><div class="navinner">
+<button data-view="home" class="active"><b>◷</b>Главная</button>
+<button data-view="week"><b>▦</b>Расписание</button>
+<button data-view="bells"><b>◉</b>Звонки</button>
+<button data-view="settings"><b>⚙</b>Настройки</button>
+</div></nav>
+<script>
+const days=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const dayNames=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const regular=[['08:20','09:05'],['09:15','10:00'],['10:15','11:00'],['11:15','12:00'],['12:15','13:00'],['13:10','13:55'],['14:05','14:50']];
+const thursday=[['08:40','09:25'],['09:40','10:25'],['10:40','11:25'],['11:40','12:25'],['12:40','13:25'],['13:35','14:20']];
+const defaults={
+  0:['Физическая культура и здоровье','Математика','Английский язык','Информатика','История Беларуси','Физика'],
+  1:['Трудовое обучение','География','Математика','Русский язык','Физика','Искусство'],
+  2:['Химия','Белорусский язык','Физическая культура и здоровье','Математика','Белорусская литература','Иностранный язык (1, 2 группы)','Обществоведение'],
+  3:['География','Русский язык','Математика','Биология','Русская литература','Иностранный язык (1, 2 группы)'],
+  4:['Физика','Химия','Всемирная история','Белорусский язык','Русская литература','Физическая культура и здоровье'],
+  5:[],6:[]
+};
+let data;
+try{data=JSON.parse(localStorage.getItem('schoolTimeData'))}catch(e){}
+if(!data)data={subjects:defaults,bells:{regular,thursday},overrides:{}};
+function save(){localStorage.setItem('schoolTimeData',JSON.stringify(data))}
+let view='home',selectedDay=(new Date().getDay()+6)%7,editDay=0;
+const $=s=>document.querySelector(s);
+const content=$('#content');
+function mins(t){let [h,m]=t.split(':').map(Number);return h*60+m}
+function timeNow(){let d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60}
+function slots(day){return data.bells[day===3?'thursday':'regular']}
+function subject(day,i){return (data.subjects[day]||[])[i]||'Свободное окно'}
+function fmt(n){let s=Math.max(0,Math.floor(n));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function dateLabel(){return new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date())}
+function setView(v){view=v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));render()}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+$('#quickSettings').onclick=()=>setView('settings');
+function daySelector(){return `<div class="daystrip">${days.map((d,i)=>`<button class="day ${selectedDay===i?'active':''}" data-day="${i}">${d}</button>`).join('')}</div>`}
+function bindDays(){document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selectedDay=+b.dataset.day;render()})}
+function renderHome(){
+ let d=(new Date().getDay()+6)%7, now=timeNow(), sl=slots(d), active=-1,next=-1;
+ sl.forEach((s,i)=>{if(now>=mins(s[0])&&now<mins(s[1]))active=i;if(next<0&&mins(s[0])>now)next=i});
+ let card='';
+ if(active>=0){let s=sl[active],elapsed=(now-mins(s[0]))/(mins(s[1])-mins(s[0]))*100;
+ card=`<div class="card"><div class="eyebrow">СЕЙЧАС ИДЁТ УРОК · ${active+1}-Й УРОК</div><h1>${esc(subject(d,active))}</h1><div class="bigtime" id="countdown">${fmt(mins(s[1])-now)}</div><div class="muted">до конца урока</div><div class="progress"><div style="width:${Math.max(0,Math.min(100,elapsed))}%"></div></div><div class="meta"><span>Начало ${s[0]}</span><span>Конец ${s[1]}</span></div>
+ ${active+1<sl.length?`<div class="next"><div class="split"><span class="eyebrow">ДАЛЬШЕ</span><span class="count">через ${fmt(mins(s[1])-now)}</span></div><strong>${esc(subject(d,active+1))}</strong><div class="small">${sl[active+1][0]} – ${sl[active+1][1]}</div></div>`:''}</div>`;
+ }else if(next>=0){let s=sl[next];card=`<div class="card"><div class="eyebrow">${now<mins(s[0])?'СЛЕДУЮЩИЙ УРОК':'РАСПИСАНИЕ НА СЕГОДНЯ'}</div><h1>${esc(subject(d,next))}</h1><div class="bigtime" id="countdown">${fmt(mins(s[0])-now)}</div><div class="muted">до начала урока</div><div class="next"><div class="eyebrow">НАЧАЛО В</div><strong>${s[0]} – ${s[1]}</strong></div></div>`}
+ else card=`<div class="card"><div class="eyebrow">УРОКИ НА СЕГОДНЯ</div><h1>${d>=5?'Выходной!':'На сегодня всё'}</h1><div class="muted">Можно немного отдохнуть ✨</div></div>`;
+ let list=sl.map((s,i)=>`<div class="lesson"><div class="num">${i+1}</div><div class="lesson-main"><div class="lesson-name">${esc(subject(d,i))}</div><div class="lesson-time">${s[0]} – ${s[1]}</div></div>${active===i?'<span class="tag">Сейчас</span>':''}</div>`).join('');
+ content.innerHTML=`${card}<div class="sectionhead"><h2>Сегодня · ${dayNames[d]}</h2><span class="pill">${sl.length} уроков</span></div><div class="card">${list||'<div class="empty">Уроки пока не добавлены</div>'}</div>`;
+}
+function renderWeek(){content.innerHTML=`<div class="sectionhead"><h2>Расписание недели</h2><span class="pill">Выбери день</span></div>${daySelector()}<div class="card"><div class="split"><h2>${dayNames[selectedDay]}</h2><button class="btn" id="editSelected">Изменить</button></div>${slots(selectedDay).map((s,i)=>`<div class="lesson"><div class="num">${i+1}</div><div class="lesson-main"><div class="lesson-name">${esc(subject(selectedDay,i))}</div><div class="lesson-time">${s[0]} – ${s[1]}</div></div></div>`).join('')||'<div class="empty">Нет уроков. Добавь их в настройках.</div>'}</div>`;bindDays();$('#editSelected').onclick=()=>{editDay=selectedDay;setView('settings')}}
+function renderBells(){let sl=slots(selectedDay);content.innerHTML=`<div class="sectionhead"><h2>Расписание звонков</h2></div>${daySelector()}<div class="card"><div class="eyebrow">${selectedDay===3?'ОТДЕЛЬНОЕ РАСПИСАНИЕ ЧЕТВЕРГА':'ОБЫЧНОЕ РАСПИСАНИЕ'}</div><h1>${dayNames[selectedDay]}</h1>${sl.map((s,i)=>`<div class="lesson"><div class="num">${i+1}</div><div class="lesson-main"><div class="lesson-name">Урок ${i+1}</div><div class="lesson-time">Начало ${s[0]} · Конец ${s[1]}</div></div></div>`).join('')}<div class="actions"><button class="btn primary" id="editBells">Настроить звонки</button></div></div>`;bindDays();$('#editBells').onclick=()=>setView('settings')}
+function renderSettings(){
+ let d=editDay,sl=slots(d),subs=data.subjects[d]||[];
+ content.innerHTML=`<div class="sectionhead"><h2>Настройки</h2></div><div class="panel"><div class="eyebrow">РЕДАКТИРОВАНИЕ РАСПИСАНИЯ</div><div class="field"><label>День недели</label><select id="editDay">${dayNames.map((n,i)=>`<option value="${i}" ${i===d?'selected':''}>${n}</option>`).join('')}</select></div><div id="subjectFields">${sl.map((s,i)=>`<div class="panel"><div class="split"><b>Урок ${i+1}</b><button class="btn danger delSub" data-i="${i}">Удалить</button></div><div class="field"><label>Предмет</label><input data-sub="${i}" value="${escAttr(subs[i]||'')}" placeholder="Название предмета"></div></div>`).join('')}</div><button class="btn" id="addSubject">＋ Добавить урок</button><div class="actions"><button class="btn primary" id="saveSubjects">Сохранить предметы</button></div></div>
+ <div class="panel"><div class="eyebrow">РАСПИСАНИЕ ЗВОНКОВ</div><p class="small">Для четверга действует отдельное расписание. Для остальных дней — общее.</p><div id="bellFields">${sl.map((s,i)=>`<div class="panel"><b>Урок ${i+1}</b><div class="row"><div class="field"><label>Начало</label><input type="time" data-start="${i}" value="${s[0]}"></div><div class="field"><label>Конец</label><input type="time" data-end="${i}" value="${s[1]}"></div></div></div>`).join('')}</div><div class="actions"><button class="btn" id="addBell">＋ Добавить звонок</button><button class="btn primary" id="saveBells">Сохранить звонки</button></div></div>
+ <div class="panel"><div class="eyebrow">ДАННЫЕ</div><p class="small">Расписание сохраняется на этом устройстве автоматически после нажатия «Сохранить». Уведомления выключены.</p><div class="actions"><button class="btn danger" id="reset">Сбросить исходное расписание</button></div></div>`;
+ $('#editDay').onchange=e=>{editDay=+e.target.value;renderSettings()};
+ $('#addSubject').onclick=()=>{let arr=data.subjects[d]||[];arr.push('Новый предмет');data.subjects[d]=arr;let b=slots(d);b.push(['15:00','15:45']);save();renderSettings()};
+ document.querySelectorAll('.delSub').forEach(b=>b.onclick=()=>{let arr=data.subjects[d]||[];arr.splice(+b.dataset.i,1);data.subjects[d]=arr;let bells=slots(d);bells.splice(+b.dataset.i,1);save();renderSettings()});
+ $('#saveSubjects').onclick=()=>{let arr=[];document.querySelectorAll('[data-sub]').forEach(i=>arr[+i.dataset.sub]=i.value.trim()||'Без названия');data.subjects[d]=arr;save();alert('Предметы сохранены!')};
+ $('#addBell').onclick=()=>{let b=slots(d);let last=b[b.length-1]||['08:20','09:05'];let st=mins(last[1])+10;let en=st+45;let time=n=>String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0');b.push([time(st),time(en)]);save();renderSettings()};
+ $('#saveBells').onclick=()=>{let b=[];document.querySelectorAll('[data-start]').forEach(i=>{let n=+i.dataset.start;b[n]=[i.value,document.querySelector(`[data-end="${n}"]`).value]});if(b.some(x=>!x||mins(x[0])>=mins(x[1]))){alert('Проверь время: конец должен быть позже начала.');return}data.bells[d===3?'thursday':'regular']=b;save();alert('Звонки сохранены!')};
+ $('#reset').onclick=()=>{if(confirm('Вернуть исходное расписание? Все изменения предметов и звонков будут сброшены.')){data={subjects:JSON.parse(JSON.stringify(defaults)),bells:{regular:JSON.parse(JSON.stringify(regular)),thursday:JSON.parse(JSON.stringify(thursday))},overrides:{}};save();renderSettings()}};
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escAttr(s){return esc(s)}
+function render(){if(view==='home')renderHome();else if(view==='week')renderWeek();else if(view==='bells')renderBells();else renderSettings();$('#todayText').textContent=dateLabel()}
+function tick(){if(view==='home')renderHome();$('#todayText').textContent=dateLabel()}
+render();setInterval(tick,1000);if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
